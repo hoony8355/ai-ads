@@ -44,7 +44,7 @@ if(!n&&['ad','value'].includes(id))throw Error(label+': 1원 이상 입력하세
 function solve(){const ad=get('ad'),fee=charge(ad),total=ad+fee;
 const m=get('margin'), fixed=get('fixed'), sales=get('sales');
 const cost=total+fixed, revenue=ceil(cost*10000n,m), gain=round(sales*m,10000n)-cost;
-return ['손익분기 ROAS',pctUp(revenue,ad),[['필요한 최소 매출',won(revenue)],['월 대행 수수료',won(fee)],['고정비 포함 회수할 비용',won(cost)],['예상 매출 기준 ROAS',pct(sales,ad)],['예상 손익',won(gain)]],gain<0n?'예상 매출이 손익분기점보다 낮습니다. 매출을 '+won(revenue-sales)+' 더 확보해야 합니다.':'예상 매출이 손익분기점에 도달했습니다. 입력하지 않은 고정비는 손익에 포함되지 않습니다.'];}
+return ['손익분기 ROAS',pctUp(revenue,ad),[['필요한 최소 매출',won(revenue)],['월 대행 수수료',won(fee)],['고정비 포함 회수할 비용',won(cost)],['예상 매출 기준 ROAS',pct(sales,ad)],['예상 손익',sales<revenue&&gain===0n?'1원 미만 손실':won(gain)]],sales<revenue?'예상 매출이 손익분기점보다 낮습니다. 매출을 '+won(revenue-sales)+' 더 확보해야 합니다.':'예상 매출이 손익분기점에 도달했습니다. 입력하지 않은 고정비는 손익에 포함되지 않습니다.'];}
 function render(){try{const [title,result,rows,hint]=solve();$('label').textContent=title;$('answer').textContent=result;$('rows').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('hint').textContent=hint;$('out').hidden=false;$('error').textContent='';return true;}catch(e){$('out').hidden=true;$('error').textContent=e.message;return false;}}
 form.addEventListener('submit',e=>{e.preventDefault();if(render()){if(window.matchMedia('(max-width:760px)').matches)$('out').scrollIntoView({block:'nearest'});window.measure?.('calculator_use');}});
 form.addEventListener('input',()=>{$('out').hidden=true;$('error').textContent='값을 변경했습니다. 계산하기를 눌러 주세요.'});
