@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광고대행 수수료 계산기 | 김광훈 AI 퍼포먼스 마케팅</title>
+<meta name="description" content="월 광고비에 따른 수수료와 실제 부담률을 확인하세요. 총예산을 넘지 않고 매체에 쓸 수 있는 최대 광고비도 역산합니다.">
+<link rel="canonical" href="https://hoony8355.github.io/ai-ads/fee.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hoony8355.github.io/ai-ads/fee.html">
+<meta property="og:title" content="광고대행 수수료 계산기 | 김광훈 AI 퍼포먼스 마케팅"><meta property="og:description" content="월 광고비에 따른 수수료와 실제 부담률을 확인하세요. 총예산을 넘지 않고 매체에 쓸 수 있는 최대 광고비도 역산합니다.">
+<meta name="theme-color" content="#0a0f1e">
+<script defer src="measure.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"최소 수수료는 언제까지 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"광고비에 13%를 곱한 값이 500,000원보다 작을 때입니다. 원 단위 광고비 기준 3,846,154원부터 13% 산식이 적용됩니다."}},{"@type":"Question","name":"매체가 여러 개라면 어떻게 입력하나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 월 광고비 합계에 최소 수수료를 한 번 적용합니다. 매체별로 별도 계약한 경우에는 계약별로 계산해 합산하세요."}},{"@type":"Question","name":"총예산 한도를 바꾸면 수수료도 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"상단 수수료는 입력한 월 광고비로 계산합니다. 총예산 한도는 잔액과 최대 광고비를 구하는 데만 사용합니다."}}]}</script>
+<style>:root{color-scheme:dark;--mint:#6dffb0;--line:#2b3859;--mut:#b0bfdf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#112644,transparent 34rem),#0a0f1e;color:#f1f5ff;font:16px/1.7 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main,header,footer{width:min(1080px,92%);margin:auto}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--mint)}header,nav,.actions,.pair,dl div{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,dl div,.pair{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--line)}header>a{font-weight:800}nav{gap:18px;color:var(--mut);font-size:14px}nav [aria-current],small,strong,b{color:var(--mint)}.intro{margin:48px 0 30px}small{font-size:12px;font-weight:800;letter-spacing:.12em}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(29px,4.5vw,48px);letter-spacing:-.055em;line-height:1.26;margin:9px 0 14px}h2{font-size:22px;letter-spacing:-.04em;margin-bottom:12px}h3{font-size:17px;margin-top:20px}p,dt{color:var(--mut)}.intro p{max-width:680px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}form,.panel,.cta{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);background:#10192f}.panel{background:linear-gradient(145deg,#112e37,#111c35 72%);border-color:#2c5d62}.pair{margin-bottom:20px}.pair h2{margin:0}button,.actions a{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:0;padding:13px 18px;background:var(--mint);color:#05241b}button:hover,.actions a:hover{filter:brightness(.9)}button[type=reset]{background:none;color:var(--mut);padding:4px;font-size:14px}button[type=submit]{width:100%}label{display:block;font-weight:650;margin-bottom:19px}.input{display:flex;align-items:center;gap:10px;background:#090f20;border:1px solid #374569;border-radius:12px;margin:6px 0;padding:10px 16px;color:var(--mut)}.input:focus-within{border-color:var(--mint)}input{font:inherit;font-size:18px;font-variant-numeric:tabular-nums;background:none;color:white;border:0;min-width:0;width:100%;outline:none;text-align:right}.help,.note,#error{display:block;font-size:14px;font-weight:400;color:var(--mut)}#error:not(:empty){color:#ffe0a8;margin-top:14px}#answer{display:block;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;color:var(--mint);margin:6px 0 18px;line-height:1.3}dl div{border-top:1px solid #30405b;padding:12px 0;gap:4px 12px}dd{font-weight:700;font-variant-numeric:tabular-nums}#hint{margin-top:12px;color:#dcfff2}.note{margin-top:16px}.read{max-width:790px;margin:44px auto}article{padding:30px 0;border-top:1px solid var(--line)}.formula{padding:16px 20px;background:#131f39;color:#d3e0ff;border-left:3px solid var(--mint);border-radius:0 12px 12px 0;margin-bottom:16px}details{padding:14px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650}details p{margin:10px 0 0}.links{display:flex;gap:20px;flex-wrap:wrap;color:var(--mint)}.actions{margin-top:20px}.actions a+a{background:none;color:white;border:1px solid #52658d}footer{font-size:14px;color:var(--mut);padding:20px 0 40px;border-top:1px solid var(--line)}@media(max-width:760px){.grid{grid-template-columns:1fr}.intro{margin:30px 0 22px}nav{gap:7px 14px;font-size:13px}.read{margin-top:30px}.actions a{flex:auto;text-align:center}dl div{font-size:15px}.links{gap:12px}.grid>*{min-width:0}}</style></head>
+<body><header><a href="./"><b>김광훈</b> · AI 퍼포먼스 마케팅</a><nav aria-label="계산기"><a href="./roas.html">손익분기 ROAS</a><a href="./fee.html" aria-current="page">광고대행 수수료</a><a href="./cpl.html">리드 허용 CPL</a></nav></header>
+<main><div class="intro"><small>광고 예산 도구 / 02</small><h1>광고대행 수수료 계산기</h1><p>월 광고비에 따른 수수료와 실제 부담률을 확인하세요. 총예산을 넘지 않고 매체에 쓸 수 있는 최대 광고비도 역산합니다.</p></div>
+<div class="grid"><form id="form" autocomplete="off"><div class="pair"><h2>월 기준 입력</h2><button type="reset">예시로 초기화</button></div>
+<label for="ad">월 광고비<span class="input"><input type="text" id="ad" data-title="월 광고비" data-unit="원" inputmode="numeric" maxlength="18" value="5,000,000"><span>원</span></span><span class="help">대행 수수료를 제외한 매체 집행액입니다.</span></label>
+<label for="budget">월 총예산 한도<span class="input"><input type="text" id="budget" data-title="월 총예산 한도" data-unit="원" inputmode="numeric" maxlength="18" value="6,000,000"><span>원</span></span><span class="help">광고비와 대행 수수료를 합한 금액입니다. 아래 역산에만 사용합니다.</span></label>
+<button type="submit">계산하기</button><p id="error" role="status"></p></form>
+<div><section class="panel" id="out" aria-live="polite"><h2 id="label">계산 결과</h2><output id="answer"></output><dl id="rows"></dl><p id="hint"></p><noscript>계산하려면 자바스크립트를 켜 주세요.</noscript></section><p class="note">모든 금액은 VAT 제외입니다. 월 대행 수수료는 광고비의 13%와 500,000원 중 큰 금액으로, 1원 단위로 반올림합니다. 수수료는 1원 단위로 반올림합니다. 최대 광고비는 반올림한 수수료까지 합해 한도를 넘지 않는 가장 큰 원 단위 금액입니다.</p></div></div>
+<div class="read"><article><h2>광고대행 수수료 계산 방법</h2><p class="formula">월 수수료 = 광고비의 13%와 500,000원 중 큰 금액<br>실질 수수료율 = 월 수수료 ÷ 월 광고비 × 100</p><h3>예시: 월 광고비 5,000,000원</h3><p>광고비 5,000,000원의 13%는 <strong>650,000원</strong>입니다. 최소 수수료보다 커서 그대로 적용되고 총비용은 5,650,000원입니다. 월 한도가 6,000,000원이면 350,000원이 남습니다. 한도를 최대한 쓰려면 광고비를 5,309,734원으로 설정할 수 있습니다.</p></article>
+<article><h2>실무 적용 가이드</h2><h3>광고비가 작은 달도 비교하세요</h3><p>월 광고비가 2,000,000원이면 13%는 260,000원이지만 최소 수수료 500,000원이 적용됩니다. 실질 수수료율은 25%, 총비용은 2,500,000원입니다.</p><h3>총예산에서 매체비를 역산하세요</h3><p>한도가 3,000,000원이라면 최소 수수료를 제외한 2,500,000원이 최대 매체비입니다. 광고 제작비를 따로 지출하면 해당 금액부터 한도에서 빼세요.</p></article>
+<article><h2>자주 묻는 질문</h2><details><summary>최소 수수료는 언제까지 적용되나요?</summary><p>광고비에 13%를 곱한 값이 500,000원보다 작을 때입니다. 원 단위 광고비 기준 3,846,154원부터 13% 산식이 적용됩니다.</p></details><details><summary>매체가 여러 개라면 어떻게 입력하나요?</summary><p>이 계산기는 월 광고비 합계에 최소 수수료를 한 번 적용합니다. 매체별로 별도 계약한 경우에는 계약별로 계산해 합산하세요.</p></details><details><summary>총예산 한도를 바꾸면 수수료도 달라지나요?</summary><p>상단 수수료는 입력한 월 광고비로 계산합니다. 총예산 한도는 잔액과 최대 광고비를 구하는 데만 사용합니다.</p></details></article>
+<article><h2>함께 쓰는 계산기</h2><div class="links"><a href="./roas.html">손익분기 ROAS 계산기 →</a><a href="./cpl.html">리드 허용 CPL 계산기 →</a></div></article>
+<section class="cta"><h2>우리 광고 예산에 맞춰 더 살펴볼까요?</h2><p>현재 광고 데이터를 바탕으로 예상 성과를 진단하거나 운영 방식과 비용을 문의하세요.</p><div class="actions"><a href="./#diagnosis">무료 광고 진단</a><a href="./#contact">광고 운영 문의</a></div></section></div></main>
+<footer><a href="./">김광훈 · AI 퍼포먼스 마케팅 홈</a></footer>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), form=$('form');
+const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','), won=n=>num(n)+'원';
+const ceil=(n,d)=>(n+d-1n)/d, round=(n,d)=>(n+d/2n)/d;
+const percent=x=>num(x/100n)+'.'+String(x%100n).padStart(2,'0')+'%';
+const pct=(n,d)=>percent(round(n*10000n,d)),pctUp=(n,d)=>percent(ceil(n*10000n,d));
+const charge=ad=>{const fee=round(ad*13n,100n);return fee>500000n?fee:500000n};
+function get(id){const el=$(id), value=el.value.trim(), label=el.dataset.title;
+if(el.dataset.unit==='%'){
+if(!/^\d{1,3}(?:\.\d{1,2})?$/.test(value))throw Error(label+': 소수점 두 자리까지 숫자로 입력하세요.');
+const [a,b='']=value.split('.'), scaled=BigInt(a)*100n+BigInt(b.padEnd(2,'0'));
+if(scaled<1n||scaled>10000n)throw Error(label+': 0.01%에서 100% 사이로 입력하세요.');return scaled;}
+if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value))throw Error(label+': 원 단위 정수를 입력하세요.');
+const n=BigInt(value.replaceAll(',',''));
+if(!n&&['ad','value'].includes(id))throw Error(label+': 1원 이상 입력하세요.');return n;}
+function solve(){const ad=get('ad'),fee=charge(ad),total=ad+fee;
+const budget=get('budget');let lo=0n, hi=budget;while(lo<hi){const mid=(lo+hi+1n)/2n;if(mid+charge(mid)<=budget)lo=mid;else hi=mid-1n;}
+const rem=budget-total;
+return ['월 대행 수수료',won(fee),[['광고비 + 수수료',won(total)],['실질 수수료율',pct(fee,ad)],[rem<0n?'총예산 초과액':'총예산 잔액',won(rem<0n?-rem:rem)],['한도 내 최대 광고비',won(lo)],['최대 집행 시 수수료',lo?won(charge(lo)):'집행 불가']],(ad*13n<50000000n?'월 최소 수수료가 적용됩니다. ':'광고비의 13%가 적용됩니다. ')+(lo?'총예산 한도에서 수수료를 먼저 확보한 뒤 매체비를 정하세요.':'총예산이 최소 수수료 이하여서 광고비를 배정할 수 없습니다.')];}
+function render(){try{const [title,result,rows,hint]=solve();$('label').textContent=title;$('answer').textContent=result;$('rows').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('hint').textContent=hint;$('out').hidden=false;$('error').textContent='';return true;}catch(e){$('out').hidden=true;$('error').textContent=e.message;return false;}}
+form.addEventListener('submit',e=>{e.preventDefault();if(render()){if(window.matchMedia('(max-width:760px)').matches)$('out').scrollIntoView({block:'nearest'});window.measure?.('calculator_use');}});
+form.addEventListener('input',()=>{$('out').hidden=true;$('error').textContent='값을 변경했습니다. 계산하기를 눌러 주세요.'});
+form.addEventListener('reset',()=>setTimeout(render,0));
+form.addEventListener('focusout',e=>{const el=e.target;if(el.dataset.unit==='원')try{el.value=num(get(el.id))}catch{}});
+render();})();</script>
+</body></html>

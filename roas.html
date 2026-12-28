@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손익분기 ROAS 계산기 | 김광훈 AI 퍼포먼스 마케팅</title>
+<meta name="description" content="상품 원가와 배송비를 빼고 남는 비율을 입력하세요. 대행 수수료까지 회수하려면 매출이 얼마여야 하는지, 예상 매출에서 얼마가 남는지 계산합니다.">
+<link rel="canonical" href="https://hoony8355.github.io/ai-ads/roas.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hoony8355.github.io/ai-ads/roas.html">
+<meta property="og:title" content="손익분기 ROAS 계산기 | 김광훈 AI 퍼포먼스 마케팅"><meta property="og:description" content="상품 원가와 배송비를 빼고 남는 비율을 입력하세요. 대행 수수료까지 회수하려면 매출이 얼마여야 하는지, 예상 매출에서 얼마가 남는지 계산합니다.">
+<meta name="theme-color" content="#0a0f1e">
+<script defer src="measure.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"마진율 40%라면 250%가 손익분기 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"광고비만 회수할 때는 맞습니다. 예시처럼 대행 수수료가 광고비의 13%면 회수해야 할 비용이 늘어 기준이 282.5%로 올라갑니다."}},{"@type":"Question","name":"여러 상품을 함께 광고할 때 어떤 비율을 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"상품별 공헌이익 합계를 전체 매출로 나눈 비율을 사용하세요. 상품별 비율의 단순 평균은 판매량 차이를 반영하지 못합니다."}},{"@type":"Question","name":"결과가 매체 화면과 왜 다를까요?","acceptedAnswer":{"@type":"Answer","text":"여기서는 광고비만 ROAS 분모에 넣고 수수료는 회수 비용에 포함합니다. 매체의 부가세 기준과 전환 인정 기간도 확인하세요."}}]}</script>
+<style>:root{color-scheme:dark;--mint:#6dffb0;--line:#2b3859;--mut:#b0bfdf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#112644,transparent 34rem),#0a0f1e;color:#f1f5ff;font:16px/1.7 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main,header,footer{width:min(1080px,92%);margin:auto}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--mint)}header,nav,.actions,.pair,dl div{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,dl div,.pair{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--line)}header>a{font-weight:800}nav{gap:18px;color:var(--mut);font-size:14px}nav [aria-current],small,strong,b{color:var(--mint)}.intro{margin:48px 0 30px}small{font-size:12px;font-weight:800;letter-spacing:.12em}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(29px,4.5vw,48px);letter-spacing:-.055em;line-height:1.26;margin:9px 0 14px}h2{font-size:22px;letter-spacing:-.04em;margin-bottom:12px}h3{font-size:17px;margin-top:20px}p,dt{color:var(--mut)}.intro p{max-width:680px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}form,.panel,.cta{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);background:#10192f}.panel{background:linear-gradient(145deg,#112e37,#111c35 72%);border-color:#2c5d62}.pair{margin-bottom:20px}.pair h2{margin:0}button,.actions a{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:0;padding:13px 18px;background:var(--mint);color:#05241b}button:hover,.actions a:hover{filter:brightness(.9)}button[type=reset]{background:none;color:var(--mut);padding:4px;font-size:14px}button[type=submit]{width:100%}label{display:block;font-weight:650;margin-bottom:19px}.input{display:flex;align-items:center;gap:10px;background:#090f20;border:1px solid #374569;border-radius:12px;margin:6px 0;padding:10px 16px;color:var(--mut)}.input:focus-within{border-color:var(--mint)}input{font:inherit;font-size:18px;font-variant-numeric:tabular-nums;background:none;color:white;border:0;min-width:0;width:100%;outline:none;text-align:right}.help,.note,#error{display:block;font-size:14px;font-weight:400;color:var(--mut)}#error:not(:empty){color:#ffe0a8;margin-top:14px}#answer{display:block;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;color:var(--mint);margin:6px 0 18px;line-height:1.3}dl div{border-top:1px solid #30405b;padding:12px 0;gap:4px 12px}dd{font-weight:700;font-variant-numeric:tabular-nums}#hint{margin-top:12px;color:#dcfff2}.note{margin-top:16px}.read{max-width:790px;margin:44px auto}article{padding:30px 0;border-top:1px solid var(--line)}.formula{padding:16px 20px;background:#131f39;color:#d3e0ff;border-left:3px solid var(--mint);border-radius:0 12px 12px 0;margin-bottom:16px}details{padding:14px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650}details p{margin:10px 0 0}.links{display:flex;gap:20px;flex-wrap:wrap;color:var(--mint)}.actions{margin-top:20px}.actions a+a{background:none;color:white;border:1px solid #52658d}footer{font-size:14px;color:var(--mut);padding:20px 0 40px;border-top:1px solid var(--line)}@media(max-width:760px){.grid{grid-template-columns:1fr}.intro{margin:30px 0 22px}nav{gap:7px 14px;font-size:13px}.read{margin-top:30px}.actions a{flex:auto;text-align:center}dl div{font-size:15px}.links{gap:12px}.grid>*{min-width:0}}</style></head>
+<body><header><a href="./"><b>김광훈</b> · AI 퍼포먼스 마케팅</a><nav aria-label="계산기"><a href="./roas.html" aria-current="page">손익분기 ROAS</a><a href="./fee.html">광고대행 수수료</a><a href="./cpl.html">리드 허용 CPL</a></nav></header>
+<main><div class="intro"><small>광고 예산 도구 / 01</small><h1>손익분기 ROAS 계산기</h1><p>상품 원가와 배송비를 빼고 남는 비율을 입력하세요. 대행 수수료까지 회수하려면 매출이 얼마여야 하는지, 예상 매출에서 얼마가 남는지 계산합니다.</p></div>
+<div class="grid"><form id="form" autocomplete="off"><div class="pair"><h2>월 기준 입력</h2><button type="reset">예시로 초기화</button></div>
+<label for="ad">월 광고비<span class="input"><input type="text" id="ad" data-title="월 광고비" data-unit="원" inputmode="numeric" maxlength="18" value="5,000,000"><span>원</span></span><span class="help">대행 수수료를 제외한 매체 집행액입니다.</span></label>
+<label for="margin">공헌이익률<span class="input"><input type="text" id="margin" data-title="공헌이익률" data-unit="%" inputmode="decimal" maxlength="18" value="40"><span>%</span></span><span class="help">매출에서 상품 원가·결제 수수료·배송비 등 변동비를 뺀 비율입니다. 광고비와 대행 수수료는 빼지 마세요.</span></label>
+<label for="fixed">추가 고정비<span class="input"><input type="text" id="fixed" data-title="추가 고정비" data-unit="원" inputmode="numeric" maxlength="18" value="0"><span>원</span></span><span class="help">이 캠페인에서 회수할 월 제작비 등이 없다면 0원으로 두세요.</span></label>
+<label for="sales">월 예상 광고 매출<span class="input"><input type="text" id="sales" data-title="월 예상 광고 매출" data-unit="원" inputmode="numeric" maxlength="18" value="15,000,000"><span>원</span></span><span class="help">광고로 발생할 것으로 보는 환불 차감 후 매출입니다.</span></label>
+<button type="submit">계산하기</button><p id="error" role="status"></p></form>
+<div><section class="panel" id="out" aria-live="polite"><h2 id="label">계산 결과</h2><output id="answer"></output><dl id="rows"></dl><p id="hint"></p><noscript>계산하려면 자바스크립트를 켜 주세요.</noscript></section><p class="note">모든 금액은 VAT 제외입니다. 월 대행 수수료는 광고비의 13%와 500,000원 중 큰 금액으로, 1원 단위로 반올림합니다. 필요 매출은 1원 단위로, 손익분기 ROAS는 소수점 둘째 자리까지 올림합니다. 예상 손익은 원 단위로 반올림합니다.</p></div></div>
+<div class="read"><article><h2>손익분기 ROAS 계산 방법</h2><p class="formula">손익분기 매출 = (광고비 + 대행 수수료 + 추가 고정비) ÷ 공헌이익률<br>손익분기 ROAS = 손익분기 매출 ÷ 광고비 × 100</p><h3>예시: 월 광고비 5,000,000원</h3><p>공헌이익률이 40%이고 추가 고정비가 없다면 5,650,000원을 회수하는 데 필요한 매출은 14,125,000원입니다. 광고비 5,000,000원 대비 <strong>ROAS 282.5%</strong>가 손익분기점입니다. 매출이 15,000,000원이면 공헌이익 6,000,000원에서 비용을 빼고 350,000원이 남습니다.</p></article>
+<article><h2>실무 적용 가이드</h2><h3>상품별 이익률을 먼저 구하세요</h3><p>판매가 50,000원에서 원가 25,000원과 결제·배송비 5,000원을 빼면 20,000원이 남습니다. 이때 입력할 비율은 40%입니다.</p><h3>광고 매출의 범위를 통일하세요</h3><p>매체별 전환 매출을 더할 때 같은 주문이 두 번 들어가면 ROAS가 부풀려집니다. 주문 번호로 중복을 제거하고 취소·반품도 차감하세요.</p></article>
+<article><h2>자주 묻는 질문</h2><details><summary>마진율 40%라면 250%가 손익분기 아닌가요?</summary><p>광고비만 회수할 때는 맞습니다. 예시처럼 대행 수수료가 광고비의 13%면 회수해야 할 비용이 늘어 기준이 282.5%로 올라갑니다.</p></details><details><summary>여러 상품을 함께 광고할 때 어떤 비율을 쓰나요?</summary><p>상품별 공헌이익 합계를 전체 매출로 나눈 비율을 사용하세요. 상품별 비율의 단순 평균은 판매량 차이를 반영하지 못합니다.</p></details><details><summary>결과가 매체 화면과 왜 다를까요?</summary><p>여기서는 광고비만 ROAS 분모에 넣고 수수료는 회수 비용에 포함합니다. 매체의 부가세 기준과 전환 인정 기간도 확인하세요.</p></details></article>
+<article><h2>함께 쓰는 계산기</h2><div class="links"><a href="./fee.html">광고대행 수수료 계산기 →</a><a href="./cpl.html">리드 허용 CPL 계산기 →</a></div></article>
+<section class="cta"><h2>우리 광고 예산에 맞춰 더 살펴볼까요?</h2><p>현재 광고 데이터를 바탕으로 예상 성과를 진단하거나 운영 방식과 비용을 문의하세요.</p><div class="actions"><a href="./#diagnosis">무료 광고 진단</a><a href="./#contact">광고 운영 문의</a></div></section></div></main>
+<footer><a href="./">김광훈 · AI 퍼포먼스 마케팅 홈</a></footer>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), form=$('form');
+const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','), won=n=>num(n)+'원';
+const ceil=(n,d)=>(n+d-1n)/d, round=(n,d)=>(n+d/2n)/d;
+const percent=x=>num(x/100n)+'.'+String(x%100n).padStart(2,'0')+'%';
+const pct=(n,d)=>percent(round(n*10000n,d)),pctUp=(n,d)=>percent(ceil(n*10000n,d));
+const charge=ad=>{const fee=round(ad*13n,100n);return fee>500000n?fee:500000n};
+function get(id){const el=$(id), value=el.value.trim(), label=el.dataset.title;
+if(el.dataset.unit==='%'){
+if(!/^\d{1,3}(?:\.\d{1,2})?$/.test(value))throw Error(label+': 소수점 두 자리까지 숫자로 입력하세요.');
+const [a,b='']=value.split('.'), scaled=BigInt(a)*100n+BigInt(b.padEnd(2,'0'));
+if(scaled<1n||scaled>10000n)throw Error(label+': 0.01%에서 100% 사이로 입력하세요.');return scaled;}
+if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value))throw Error(label+': 원 단위 정수를 입력하세요.');
+const n=BigInt(value.replaceAll(',',''));
+if(!n&&['ad','value'].includes(id))throw Error(label+': 1원 이상 입력하세요.');return n;}
+function solve(){const ad=get('ad'),fee=charge(ad),total=ad+fee;
+const m=get('margin'), fixed=get('fixed'), sales=get('sales');
+const cost=total+fixed, revenue=ceil(cost*10000n,m), gain=round(sales*m,10000n)-cost;
+return ['손익분기 ROAS',pctUp(revenue,ad),[['필요한 최소 매출',won(revenue)],['월 대행 수수료',won(fee)],['고정비 포함 회수할 비용',won(cost)],['예상 매출 기준 ROAS',pct(sales,ad)],['예상 손익',won(gain)]],gain<0n?'예상 매출이 손익분기점보다 낮습니다. 매출을 '+won(revenue-sales)+' 더 확보해야 합니다.':'예상 매출이 손익분기점에 도달했습니다. 입력하지 않은 고정비는 손익에 포함되지 않습니다.'];}
+function render(){try{const [title,result,rows,hint]=solve();$('label').textContent=title;$('answer').textContent=result;$('rows').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');$('hint').textContent=hint;$('out').hidden=false;$('error').textContent='';return true;}catch(e){$('out').hidden=true;$('error').textContent=e.message;return false;}}
+form.addEventListener('submit',e=>{e.preventDefault();if(render()){if(window.matchMedia('(max-width:760px)').matches)$('out').scrollIntoView({block:'nearest'});window.measure?.('calculator_use');}});
+form.addEventListener('input',()=>{$('out').hidden=true;$('error').textContent='값을 변경했습니다. 계산하기를 눌러 주세요.'});
+form.addEventListener('reset',()=>setTimeout(render,0));
+form.addEventListener('focusout',e=>{const el=e.target;if(el.dataset.unit==='원')try{el.value=num(get(el.id))}catch{}});
+render();})();</script>
+</body></html>
