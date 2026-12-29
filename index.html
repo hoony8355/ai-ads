@@ -289,6 +289,10 @@ function scoreOf(a,p,bep){
 }
 
 /* ---------- lead form ---------- */
+function domesticMobile(raw){
+  const m=raw.replace(/[\s-]/g,'').match(/^\+82(?:\(0\)|0)?(1[016789])(\d{3,4})(\d{4})$/);
+  return m ? '0'+m[1]+'-'+m[2]+'-'+m[3] : raw;
+}
 function leadForm(el,ctx,tag){
   el.insertAdjacentHTML('beforeend',`
   <form class="leadf" novalidate><p class="offer-note">첫 달 대행 수수료 0원 · 광고비 별도</p><p class="hint">한 달 운영 후 계속할지 결정하세요. 둘째 달부터 월 광고비의 13%, 최소 50만원(VAT 별도)입니다.</p>
@@ -303,11 +307,14 @@ function leadForm(el,ctx,tag){
     <div class="msg" style="display:none"></div>
   </form>`);
   const f=el.querySelector('.leadf'),msg=f.querySelector('.msg');msg.setAttribute('role','status');f.addEventListener('input',()=>window.measure?.('lead_start'),{once:true});for(const elem of f.querySelectorAll('input:not(.hp),textarea')){if(elem.previousElementSibling?.tagName==='LABEL')elem.setAttribute('aria-label',elem.previousElementSibling.textContent)} 
+  const phone=f.elements.phone;
+  phone.addEventListener('blur',()=>{phone.value=domesticMobile(phone.value)});
   f.addEventListener('submit',async e=>{
     e.preventDefault();const d=Object.fromEntries(new FormData(f));
     const show=(c,t)=>{msg.className='msg '+c;msg.style.display='block';msg.textContent=t};
     if(d.company_url||f.dataset.sent)return;if(d.email&&!f.elements.email.validity.valid){f.querySelector('details').open=true;return show('err','이메일 형식을 확인해 주세요.')}
     if(!d.name.trim())return show('err','이름을 입력해 주세요.');
+    d.phone=domesticMobile(d.phone);
     if(!/^01[016789]\d{7,8}$/.test(d.phone.replace(/[ -]/g,'')))return show('err','연락처를 정확히 입력해 주세요.');
     if(!d.agree)return show('err','개인정보 수집·이용에 동의해 주세요.');
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='전송 중...';
