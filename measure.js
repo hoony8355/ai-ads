@@ -1,7 +1,7 @@
 (()=>{
 if(location.hostname!=='hoony8355.github.io'||!location.pathname.startsWith('/ai-ads/')||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
 try{if(localStorage.getItem('kh_analytics')==='off')return}catch{}
-const id='G-3HG0VZ0EWR', allowed=['calculator_use','diagnosis_start','diagnosis_complete','lead_start','generate_lead','chat_open','consult_click','lead_error','guide_open','trial_consult_click','trial_lead'];
+const id='G-3HG0VZ0EWR', allowed=['calculator_use','diagnosis_start','diagnosis_complete','lead_start','generate_lead','chat_open','consult_click','lead_error','guide_open','trial_consult_click','trial_lead','case_interaction'];
 const host=()=>{try{return new URL(document.referrer).origin+'/'}catch{return ''}};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
