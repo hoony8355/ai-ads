@@ -369,19 +369,29 @@ function showReport(){
   const p=predict(A),fee=feeOf(A.budget),b=A.budget;
   const bep=(b+fee)/(b*A.margin/100)*100;
   const sc=scoreOf(A,p,bep);const mix=mixOf(A);const tasks=tasksOf(A,p,fee);
+  // Compare contribution with ad spend + fee before rounding the displayed ROAS.
+  const commerce=A.type==='commerce';
+  const salesRatio=commerce?BigInt(A.curRoas):BigInt(A.aov)*BigInt(A.close);
+  const divisor=commerce?1n:BigInt(A.cpl);
+  const contribution=BigInt(b)*salesRatio*BigInt(A.margin);
+  const cost=(BigInt(b)+BigInt(fee))*10000n*divisor;
+  const conservative=commerce?contribution*4n-cost*5n:contribution*5n-cost*6n;
+  const threshold=Number(((BigInt(b)+BigInt(fee))*1000000n+BigInt(b)*BigInt(A.margin)-1n)/(BigInt(b)*BigInt(A.margin)))/100;
   let verdict,cls;
-  if(p.lo>=bep){cls='ok';verdict=`보수적 시나리오(ROAS ${fmt(p.lo)}%)에서도 수수료 포함 손익분기 ROAS ${Math.ceil(bep*100)/100}%를 넘습니다. 광고 운영으로 이익을 남길 가능성이 높은 구조입니다.`}
-  else if(p.mid>=bep){cls='mid';verdict=`기대치(ROAS ${fmt(p.mid)}%)는 손익분기 ${Math.ceil(bep*100)/100}%를 넘지만, 보수적 시나리오에서는 부족합니다. 초반 4주 테스트로 실제 효율을 확인하며 예산을 키우는 방식을 권합니다.`}
-  else{cls='bad';verdict=`현재 마진 구조에서는 수수료 포함 손익분기 ROAS가 ${Math.ceil(bep*100)/100}%로 기대치(${fmt(p.mid)}%)보다 높습니다. 광고 전에 객단가·마진·전환율 구조를 먼저 점검하는 것이 좋습니다. 상담에서 방법을 같이 찾아드립니다.`}
+  if(conservative>0n){cls='ok';verdict='보수적 시나리오에서도 예상 매출에 마진율을 곱한 금액이 광고비와 대행 수수료를 합한 비용을 웃돕니다. 실제 마진과 전환 실적을 확인한 뒤 예산을 조정하세요.'}
+  else if(conservative===0n){cls='mid';verdict='보수적 시나리오의 ROAS가 손익분기점과 같습니다. 광고비와 대행 수수료를 회수하면 남는 이익은 0원입니다.'}
+  else if(contribution>cost){cls='mid';verdict='기대 ROAS는 손익분기점을 넘지만, 보수적 시나리오에서는 부족합니다. 예산을 늘리기 전에 실제 마진과 전환 실적을 확인하세요.'}
+  else if(contribution===cost){cls='mid';verdict='기대 ROAS가 손익분기점과 같습니다. 광고비와 대행 수수료를 회수하면 남는 이익은 0원입니다. 보수적 시나리오에서는 손실이 예상됩니다.'}
+  else{cls='bad';verdict='기대 ROAS가 손익분기점보다 낮습니다. 광고 전에 객단가·마진·전환율을 먼저 점검하세요.'}
   const ind=(A.type==='commerce'?COMMERCE:LEADS)[A.ind].n;
   const budgetL=won(b);
   const extra=A.type==='lead'&&p.leads?`<div><small>예상 월 상담 문의</small><b>${fmt(p.leads.lo)}~${fmt(p.leads.hi)}건</b></div>`:`<div><small>둘째 달 실질 수수료율</small><b>${(fee/b*100).toFixed(1)}%</b></div>`;
-  LAST=`[진단] ${ind} / ${A.type==='commerce'?'쇼핑몰':'리드형'} / 월 광고비 ${budgetL}(계산 ${won(b)}) / 매체 ${A.media.map(x=>(MEDIA.find(m=>m[0]===x)||[,x])[1]).join(',')} / 추적 ${A.track} / 고민 ${A.pain} / 객단가 ${fmt(A.aov)} / 마진 ${A.margin}% / 기준ROAS ${A.curRoas||'-'} / 기준CPL ${A.cpl||'-'} / 계약률 ${A.type==='lead'?A.close:'-'} / 예상ROAS ${fmt(p.lo)}~${fmt(p.hi)}% (기대 ${fmt(p.mid)}%) / 첫 달 수수료 0원 / 둘째 달 월 수수료 ${won(fee)} / 둘째 달 손익분기 ROAS ${Math.ceil(bep*100)/100}% / 점수 ${sc}`;
+  LAST=`[진단] ${ind} / ${A.type==='commerce'?'쇼핑몰':'리드형'} / 월 광고비 ${budgetL}(계산 ${won(b)}) / 매체 ${A.media.map(x=>(MEDIA.find(m=>m[0]===x)||[,x])[1]).join(',')} / 추적 ${A.track} / 고민 ${A.pain} / 객단가 ${fmt(A.aov)} / 마진 ${A.margin}% / 기준ROAS ${A.curRoas||'-'} / 기준CPL ${A.cpl||'-'} / 계약률 ${A.type==='lead'?A.close:'-'} / 예상ROAS ${fmt(p.lo)}~${fmt(p.hi)}% (기대 ${fmt(p.mid)}%) / 첫 달 수수료 0원 / 둘째 달 월 수수료 ${won(fee)} / 둘째 달 손익분기 ROAS ${threshold}% / 점수 ${sc}`;
   track('diag',{ind:A.ind,kind:A.type,budget:b,media:A.media.join(','),track:A.track,pain:A.pain,roasMid:Math.round(p.mid),fee:Math.round(fee),score:sc});
   wiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="rep">
   <h3>맞춤 진단 결과 · ${ind}</h3>
   <div class="score"><div class="ring" style="--p:${sc}"><span>${sc}</span></div><div><b>광고 성장 준비도 ${sc}점</b><div class="hint">추적 상태, 예산 규모, 매체 구성, 손익 구조를 종합한 점수입니다.</div></div></div>
-  <div class="kv"><div><small>첫 달 대행 수수료</small><b style="color:var(--ac)">0원</b></div><div><small>첫 달 광고비 포함 합계</small><b>${won(b)}</b></div><div><small>첫 달 손익분기 ROAS</small><b>${Math.ceil(1000000/A.margin)/100}%</b></div><div><small>예상 ROAS (보수~낙관)</small><b>${fmt(p.lo)}~${fmt(p.hi)}%</b></div><div><small>예상 월 매출</small><b>${won(p.revLo)}~${won(p.revHi)}</b></div><div><small>둘째 달부터 월 수수료</small><b>${won(fee)}</b></div><div><small>둘째 달 손익분기 ROAS</small><b>${Math.ceil(bep*100)/100}%</b></div><div><small>기대 ROAS</small><b>${fmt(p.mid)}%</b></div>${extra}</div>
+  <div class="kv"><div><small>첫 달 대행 수수료</small><b style="color:var(--ac)">0원</b></div><div><small>첫 달 광고비 포함 합계</small><b>${won(b)}</b></div><div><small>첫 달 손익분기 ROAS</small><b>${Math.ceil(1000000/A.margin)/100}%</b></div><div><small>예상 ROAS (보수~낙관)</small><b>${fmt(p.lo)}~${fmt(p.hi)}%</b></div><div><small>예상 월 매출</small><b>${won(p.revLo)}~${won(p.revHi)}</b></div><div><small>둘째 달부터 월 수수료</small><b>${won(fee)}</b></div><div><small>둘째 달 손익분기 ROAS</small><b>${threshold}%</b></div><div><small>기대 ROAS</small><b>${fmt(p.mid)}%</b></div>${extra}</div>
   <div class="verdict ${cls}">${verdict}</div>
   <h3 style="font-size:16px;margin-top:18px">추천 매체 믹스</h3>
   <div class="mix">${mix.map(m=>`<div><span class="nm">${m.n}</span><i style="width:${m.v*2.2}px"></i><span>${m.v}%</span></div>`).join('')}</div>
