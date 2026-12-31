@@ -309,14 +309,32 @@ function leadForm(el,ctx,tag){
   const f=el.querySelector('.leadf'),msg=f.querySelector('.msg');msg.setAttribute('role','status');f.addEventListener('input',()=>window.measure?.('lead_start'),{once:true});for(const elem of f.querySelectorAll('input:not(.hp),textarea')){if(elem.previousElementSibling?.tagName==='LABEL')elem.setAttribute('aria-label',elem.previousElementSibling.textContent)} 
   const phone=f.elements.phone;
   phone.addEventListener('blur',()=>{phone.value=domesticMobile(phone.value)});
+  const fieldError=document.createElement('div');
+  fieldError.className='msg err';fieldError.id=tag+'-field-error';
+  let invalidField=null;
+  function clearFieldError(){
+    if(!invalidField)return;
+    invalidField.removeAttribute('aria-invalid');invalidField.removeAttribute('aria-describedby');
+    fieldError.remove();invalidField=null;
+  }
+  function flag(field,text){
+    msg.style.display='none';msg.textContent='';
+    invalidField=field;fieldError.textContent=text;
+    (field.closest('.chk')||field).after(fieldError);
+    field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',fieldError.id);
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  f.addEventListener('input',e=>{if(e.target===invalidField)clearFieldError()});
   f.addEventListener('submit',async e=>{
+    clearFieldError();
     e.preventDefault();const d=Object.fromEntries(new FormData(f));
     const show=(c,t)=>{msg.className='msg '+c;msg.style.display='block';msg.textContent=t};
-    if(d.company_url||f.dataset.sent)return;if(d.email&&!f.elements.email.validity.valid){f.querySelector('details').open=true;return show('err','이메일 형식을 확인해 주세요.')}
-    if(!d.name.trim())return show('err','이름을 입력해 주세요.');
+    if(d.company_url||f.dataset.sent)return;if(d.email&&!f.elements.email.validity.valid){f.querySelector('details').open=true;return flag(f.elements.email,'이메일 형식을 확인해 주세요.')}
+    if(!d.name.trim())return flag(f.elements.name,'이름을 입력해 주세요.');
     d.phone=domesticMobile(d.phone);
-    if(!/^01[016789]\d{7,8}$/.test(d.phone.replace(/[ -]/g,'')))return show('err','연락처를 정확히 입력해 주세요.');
-    if(!d.agree)return show('err','개인정보 수집·이용에 동의해 주세요.');
+    if(!/^01[016789]\d{7,8}$/.test(d.phone.replace(/[ -]/g,'')))return flag(f.elements.phone,'연락처를 정확히 입력해 주세요.');
+    if(!d.agree)return flag(f.elements.agree,'개인정보 수집·이용에 동의해 주세요.');
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='전송 중...';
     try{
       await send({type:'lead',tag,name:d.name.trim(),phone:d.phone.trim(),email:(d.email||'').trim(),site:(d.site||'').trim(),memo:(d.memo||'').trim(),report:'[첫 달 수수료 면제 상담] '+(ctx?ctx():'')});
